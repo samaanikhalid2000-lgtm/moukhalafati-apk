@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مخالفاتي - الدليل المرجعي لمخالفات السير</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 78px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-offline {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Search */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: #0b1120;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 4px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .container {
+      padding: 12px 16px;
+    }
+
+    .count-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .card:active {
+      transform: scale(0.99);
+      background: var(--card-hover);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #f1f5f9;
+    }
+
+    .card-code {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 3px 7px;
+      border-radius: 8px;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .tag-deg1 { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .tag-deg2 { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .tag-deg3 { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .tag-delit { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
+    .tag-fine { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+
+    .card-desc {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1120;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 12px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      background: none;
+      border: none;
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 4px 20px;
+      border-radius: 10px;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-icon {
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="app-title">🚔 مخالفاتي <span style="font-size:0.75rem;color:#94a3b8;font-weight:400;">(قانون 52.05)</span></div>
+      <div class="badge-offline">● بدون إنترنت</div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="قلب بالكلمة، الرمز (DL / 1C / 2C / 3C)..." />
+      <span class="search-icon">🔍</span>
+    </div>
+  </header>
+
+  <div class="filters" id="filterBar"></div>
+
+  <div class="container">
+    <div class="count-info" id="countInfo"></div>
+    <div id="listContainer"></div>
+  </div>
+
+  <nav>
+    <button class="nav-item active" data-tab="infractions" onclick="switchTab('infractions')">
+      <span class="nav-icon">📋</span>
+      <span>مخالفاتي</span>
+    </button>
+    <button class="nav-item" data-tab="signs" onclick="switchTab('signs')">
+      <span class="nav-icon">⚠️</span>
+      <span>علامات التشوير</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // قاعدة بيانات المخالفات (تقدر تزيد هنا باقي 236 مخالفة من Google Sheets)
+    // =========================================================================
+    const infractionsData = [
+      {
+        title: "أجهزة الإنارة غير مطابقة للمعايير القانونية أو معيبة",
+        code: "3C186181-2",
+        category: "الدرجة 3",
+        fine: "300 درهم",
+        points: "0 نقط",
+        details: "مخالفة من الدرجة الثالثة تتعلق بمطابقة أجهزة الإنارة وسلامتها."
+      },
+      {
+        title: "أجهزة السلامة غير مطابقة للمعايير القانونية أو معيبة",
+        code: "3C186171-2",
+        category: "الدرجة 3",
+        fine: "300 درهم",
+        points: "0 نقط",
+        details: "مخالفة من الدرجة الثالثة تتعلق بأجهزة السلامة داخل المركبة."
+      },
+      {
+        title: "إجراء إصلاحات مهمة على شريط التوقف الاستعجالي",
+        code: "2C185131",
+        category: "الدرجة 2",
+        fine: "500 درهم",
+        points: "0 نقط",
+        details: "مخالفة من الدرجة الثانية على الطريق السيار."
+      },
+      {
+        title: "إدخال تغيير على الخصائص التقنية للمركبة دون مصادقة جديدة",
+        code: "DL157001",
+        category: "جنحة",
+        fine: "حسب المادة القانونية",
+        points: "حسب القرار القضائي",
+        details: "المادة 157 من مدونة السير (القانون 52.05)."
+      },
+      {
+        title: "إزالة أو إتلاف أو تغيير علامات التشوير الطرقي أو منشآت الطريق",
+        code: "DL166031",
+        category: "جنحة",
+        fine: "حسب المادة القانونية",
+        points: "حسب القرار القضائي",
+        details: "المادة 166 من مدونة السير."
+      },
+      {
+        title: "إعادة استخدام مركبة أصيبت بأضرار خطيرة دون تقرير خبرة ومصادقة",
+        code: "DL158001",
+        category: "جنحة",
+        fine: "حسب المادة القانونية",
+        points: "حسب القرار القضائي",
+        details: "المادة 158 من مدونة السير."
+      },
+      {
+        title: "إغاثة وقطر مركبات على الطريق السيار من قبل أشخاص غير معتمدين",
+        code: "1C184301 / AD096041",
+        category: "الدرجة 1",
+        fine: "700 درهم",
+        points: "0 نقط",
+        details: "مخالفة من الدرجة الأولى."
+      },
+      {
+        title: "استخدام السائق عمداً لمركبة تحمل صفائح تسجيل مزورة",
+        code: "DL162021",
+        category: "جنحة",
+        fine: "حسب المادة القانونية",
+        points: "حسب القرار القضائي",
+        details: "المادة 162 من مدونة السير."
+      },
+      {
+        title: "استخدام سلاسل على العجلات على طريق غير مغطاة بالثلوج",
+        code: "3C186",
+        category: "الدرجة 3",
+        fine: "300 درهم",
+        points: "0 نقط",
+        details: "مخالفة استعمال سلاسل العجلات خارج ظروف الثلج."
+      }
+    ];
+
+    // =========================================================================
+    // قاعدة بيانات علامات التشوير (تقدر تزيد هنا باقي العلامات)
+    // =========================================================================
+    const signsData = [
+      {
+        title: "علامة قف (STOP)",
+        code: "STOP",
+        category: "إجبار / أولوية",
+        details: "تفرض الوقوف التام عند خط الوقوف أو قبل ملتقى الطرق ومنح الأسبقية."
+      },
+      {
+        title: "إعطاء حق الأسبقية",
+        code: "B1",
+        category: "إجبار / أولوية",
+        details: "التمهل وإعطاء الأسبقية لمستعملي الطريق الآخرين القادمين من الطريق ذات الأولوية."
+      },
+      {
+        title: "ممنوع المرور في الاتجاهين",
+        code: "B2",
+        category: "المنع",
+        details: "منع دخول جميع المركبات من هذا الاتجاه."
+      },
+      {
+        title: "تحديد السرعة القصوى",
+        code: "B14",
+        category: "المنع",
+        details: "يُمنع تجاوز السرعة المشار إليها داخل الدائرة الحمراء."
+      },
+      {
+        title: "خطر منعرج خطير",
+        code: "A1",
+        category: "الخطر",
+        details: "علامة مثلثة تحذر من وجود منعرج قريب يتطلب التخفيض من السرعة."
+      }
+    ];
+
+    // =========================================================================
+    // منطق التطبيق والبحث والفلترة
+    // =========================================================================
+    let currentTab = 'infractions';
+    let currentFilter = 'الكل';
+
+    const tabFilters = {
+      infractions: ['الكل', 'الدرجة 1', 'الدرجة 2', 'الدرجة 3', 'جنحة'],
+      signs: ['الكل', 'الخطر', 'المنع', 'إجبار / أولوية']
+    };
+
+    function getCategoryTagClass(cat) {
+      if (cat === 'الدرجة 1') return 'tag-deg1';
+      if (cat === 'الدرجة 2') return 'tag-deg2';
+      if (cat === 'الدرجة 3') return 'tag-deg3';
+      if (cat === 'جنحة') return 'tag-delit';
+      return 'tag-deg3';
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      const filters = tabFilters[currentTab];
+      bar.innerHTML = filters.map(f => `
+        <button class="filter-btn ${currentFilter === f ? 'active' : ''}" onclick="setFilter('${f}')">
+          ${f}
+        </button>
+      `).join('');
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      renderFilters();
+      renderList();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      currentFilter = 'الكل';
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderFilters();
+      renderList();
+    }
+
+    function renderList() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const source = currentTab === 'infractions' ? infractionsData : signsData;
+
+      const filtered = source.filter(item => {
+        const matchesFilter = currentFilter === 'الكل' || item.category === currentFilter;
+        const matchesQuery =
+          item.title.toLowerCase().includes(query) ||
+          item.code.toLowerCase().includes(query) ||
+          (item.details && item.details.toLowerCase().includes(query)) ||
+          (item.category && item.category.toLowerCase().includes(query));
+        return matchesFilter && matchesQuery;
+      });
+
+      document.getElementById('countInfo').textContent = `النتائج: ${filtered.length} عنصر`;
+
+      const container = document.getElementById('listContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">ما كاين حتى نتيجة مطابقة للبحث ديالك.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">${item.title}</div>
+            <div class="card-code">${item.code}</div>
+          </div>
+          <div class="card-meta">
+            <span class="tag ${getCategoryTagClass(item.category)}">${item.category}</span>
+            ${item.fine ? `<span class="tag tag-fine">${item.fine}</span>` : ''}
+            ${item.points && item.points !== '0 نقط' ? `<span class="tag tag-deg2">${item.points}</span>` : ''}
+          </div>
+          ${item.details ? `<div class="card-desc">${item.details}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+
+    // تشغيل أولي
+    renderFilters();
+    renderList();
+  </script>
+</body>
+</html>
